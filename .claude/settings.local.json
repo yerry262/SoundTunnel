@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet new:*)",
+      "Bash(cmd /c \"cd /d C:\\\\Users\\\\jerry\\\\OneDrive\\\\Desktop\\\\REPOs\\\\SoundAppWin11 && dotnet new wpf -n SoundRouter -f net8.0\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\jerry\\\\OneDrive\\\\Desktop\\\\REPOs\\\\SoundAppWin11''; dotnet new wpf -n SoundRouter -f net8.0\")",
+      "Bash(powershell.exe -Command \"Get-Command dotnet -ErrorAction SilentlyContinue; where.exe dotnet 2>&1; [Environment]::GetEnvironmentVariable\\(''PATH'', ''Machine''\\) -split '';'' | Where-Object { $_-like ''*dotnet*'' }\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\jerry\\\\OneDrive\\\\Desktop\\\\REPOs\\\\SoundAppWin11''; & ''C:\\\\Program Files\\\\dotnet\\\\dotnet.exe'' build\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\jerry\\\\OneDrive\\\\Desktop\\\\REPOs\\\\SoundAppWin11''; & ''C:\\\\Program Files\\\\dotnet\\\\dotnet.exe'' run --project SoundRouter\")",
+      "Bash(powershell.exe -Command \"cd ''C:\\\\Users\\\\jerry\\\\OneDrive\\\\Desktop\\\\REPOs\\\\SoundAppWin11''; & ''C:\\\\Program Files\\\\dotnet\\\\dotnet.exe'' build; & ''C:\\\\Program Files\\\\dotnet\\\\dotnet.exe'' run --project SoundRouter\")",
+      "Bash(powershell.exe -Command \"Stop-Process -Name SoundRouter -Force -ErrorAction SilentlyContinue\")",
+      "Bash(powershell.exe -Command \"Stop-Process -Name SoundRouter -Force -ErrorAction SilentlyContinue; Start-Sleep 1; cd ''C:\\\\Users\\\\jerry\\\\OneDrive\\\\Desktop\\\\REPOs\\\\SoundAppWin11''; & ''C:\\\\Program Files\\\\dotnet\\\\dotnet.exe'' build; & ''C:\\\\Program Files\\\\dotnet\\\\dotnet.exe'' run --project SoundRouter\")",
+      "Bash(powershell.exe -Command \"Stop-Process -Name SoundRouter -Force -ErrorAction SilentlyContinue; Start-Sleep 1; cd ''C:\\\\Users\\\\jerry\\\\OneDrive\\\\Desktop\\\\REPOs\\\\SoundAppWin11''; & ''C:\\\\Program Files\\\\dotnet\\\\dotnet.exe'' run --project SoundRouter\")",
+      "Bash(powershell.exe:*)"
+    ]
+  }
+}
