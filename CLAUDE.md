@@ -31,8 +31,7 @@ SoundAppWin11/
     ├── MainWindow.xaml.cs    # UI logic and event handlers
     └── Services/
         ├── AudioSessionService.cs    # Enumerates apps playing audio
-        ├── AudioRouter.cs            # Routes audio between devices
-        └── ProcessLoopbackCapture.cs # Per-process audio capture (Win10 2004+)
+        └── AudioRouter.cs            # Routes audio between devices
 ```
 
 ## Key Components
@@ -44,15 +43,12 @@ SoundAppWin11/
 - Filters out the Sound Tunnel app itself from the list
 
 ### AudioRouter
-- Uses NAudio's WasapiLoopbackCapture for system audio capture
+- Uses NAudio's WasapiLoopbackCapture to capture all system audio
 - Routes captured audio to selected output device (VB-Cable)
 - Supports volume control
 - Optional microphone mixing (for voice + soundboard)
-
-### ProcessLoopbackCapture
-- Implements per-application audio capture using Windows Application Loopback API
-- Requires Windows 10 version 2004 (build 19041) or later
-- Falls back to system-wide loopback on older versions
+- Note: capture is system-wide; selecting an app in the UI does not isolate that
+  app's audio. For isolated capture, play audio only in the desired app.
 
 ## Build Commands
 

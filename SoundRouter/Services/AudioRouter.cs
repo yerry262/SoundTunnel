@@ -81,30 +81,6 @@ public class AudioRouter : IDisposable
         }
     }
 
-    /// <summary>
-    /// Start routing all system audio to the output device (fallback mode)
-    /// </summary>
-    public void StartSystemLoopback(MMDevice outputDevice)
-    {
-        if (_isRouting)
-            throw new InvalidOperationException("Already routing");
-
-        try
-        {
-            StatusChanged?.Invoke(this, "Initializing system audio capture...");
-            _captureDevice = new WasapiLoopbackCapture();
-            InitializeRouting(outputDevice);
-            _isRouting = true;
-            StatusChanged?.Invoke(this, "System audio routing active (all audio)");
-        }
-        catch (Exception ex)
-        {
-            Cleanup();
-            ErrorOccurred?.Invoke(this, ex);
-            throw;
-        }
-    }
-
     private void InitializeRouting(MMDevice outputDevice)
     {
         var captureFormat = _captureDevice!.WaveFormat;
@@ -216,14 +192,29 @@ public class AudioRouter : IDisposable
         {
             _bufferedProvider.AddSamples(e.Buffer, 0, e.BytesRecorded);
 
-            // Calculate audio level for visualization
+            // Calculate audio level for visualization.
+            // WasapiLoopbackCapture's WaveFormat is the device mix format, which on
+            // Windows is virtually always 32-bit IEEE float; handle that explicitly
+            // and fall back to 16-bit PCM for any other format.
             float max = 0;
-            for (int i = 0; i < e.BytesRecorded; i += 2)
+            var format = _captureDevice?.WaveFormat;
+            if (format != null && format.Encoding == WaveFormatEncoding.IeeeFloat && format.BitsPerSample == 32)
             {
-                var sample = Math.Abs(BitConverter.ToInt16(e.Buffer, i) / 32768f);
-                if (sample > max) max = sample;
+                for (int i = 0; i + 4 <= e.BytesRecorded; i += 4)
+                {
+                    var sample = Math.Abs(BitConverter.ToSingle(e.Buffer, i));
+                    if (sample > max) max = sample;
+                }
             }
-            AudioLevelChanged?.Invoke(this, max * 100);
+            else
+            {
+                for (int i = 0; i + 2 <= e.BytesRecorded; i += 2)
+                {
+                    var sample = Math.Abs(BitConverter.ToInt16(e.Buffer, i) / 32768f);
+                    if (sample > max) max = sample;
+                }
+            }
+            AudioLevelChanged?.Invoke(this, Math.Min(max, 1f) * 100);
         }
     }
 
