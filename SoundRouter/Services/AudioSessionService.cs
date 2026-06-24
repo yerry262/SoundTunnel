@@ -58,7 +58,7 @@ public class AudioSessionService : IDisposable
                     var process = Process.GetProcessById(processId);
 
                     // Skip our own app
-                    if (process.ProcessName.Equals("SoundRouter", StringComparison.OrdinalIgnoreCase))
+                    if (process.ProcessName.Equals("SoundTunnel", StringComparison.OrdinalIgnoreCase))
                         continue;
 
                     var sessionInfo = new AudioSessionInfo
@@ -188,21 +188,6 @@ public class AudioSessionService : IDisposable
         }
 
         return devices;
-    }
-
-    /// <summary>
-    /// Finds a device by name (partial match)
-    /// </summary>
-    public MMDevice? FindDeviceByName(string name, DataFlow dataFlow)
-    {
-        foreach (var device in _deviceEnumerator.EnumerateAudioEndPoints(dataFlow, DeviceState.Active))
-        {
-            if (device.FriendlyName.Contains(name, StringComparison.OrdinalIgnoreCase))
-            {
-                return device;
-            }
-        }
-        return null;
     }
 
     public void Dispose()
