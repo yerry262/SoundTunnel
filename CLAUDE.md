@@ -15,7 +15,7 @@ Sound Tunnel is a Windows WPF application that routes audio from specific applic
 ## Project Structure
 
 ```
-SoundAppWin11/
+SoundTunnel/
 ├── SoundRouter.sln           # Solution file
 ├── README.md                 # User documentation
 ├── LICENSE                   # MIT License

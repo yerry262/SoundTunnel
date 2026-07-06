@@ -33,7 +33,7 @@ Download from: **https://dotnet.microsoft.com/download/dotnet/8.0**
 ### Option A: Run from Source
 ```bash
 git clone <repo-url>
-cd SoundAppWin11
+cd SoundTunnel
 dotnet run --project SoundRouter
 ```
 
@@ -96,7 +96,7 @@ Sound Tunnel uses WASAPI loopback to **copy** (not redirect) your system audio. 
 ```bash
 # Clone the repository
 git clone <repo-url>
-cd SoundAppWin11
+cd SoundTunnel
 
 # Restore dependencies
 dotnet restore
